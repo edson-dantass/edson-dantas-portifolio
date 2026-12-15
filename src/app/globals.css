@@ -142,3 +142,19 @@ button:not(:disabled),
 @media (prefers-reduced-motion: reduce) {
   .vagar { animation: none; }
 }
+
+/* Crachá afundando sob o mouse (Afundar.tsx) */
+.afundar {
+  will-change: transform;
+}
+.brilho-cracha {
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(circle at var(--brilho-x, 50%) var(--brilho-y, 50%), rgba(255, 255, 255, 0.35), transparent 55%);
+}
+[data-afundando] .brilho-cracha {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .afundar { transform: none !important; }
+}
