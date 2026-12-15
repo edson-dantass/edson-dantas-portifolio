@@ -5,13 +5,13 @@ export const perfil = {
   nome: "Edson Dantas",
   github: "edson-dantass",
   // Coloque a foto em public/foto.jpg e troque null por "/foto.jpg".
-  foto: null as string | null,
+  foto: "/foto.jpg" as string | null, // TODO: trocar pela foto original (esta foi recortada de um print)
   frase: "Engenheiro de Software apaixonado por criar interfaces digitais intuitivas e soluções inovadoras.",
   // Linhas do título principal; o destaque aparece em itálico (Instrument Serif).
   titulo: { linhas: ["Desenvolvedor", "Front-End &"], destaque: "Full Stack" },
   local: "Brasil · Remoto",
   disponivel: true,
-  cracha: { rotulo: "DEV · UX/UI", id: "ID · 2026", area: "FRONT & UX" },
+  cracha: { rotulo: "DEV · UX/UI", id: "ID · 2026", area: "FRONT & FULL STACK" },
   email: "edson.dantass@outlook.com",
   links: {
     github: "https://github.com/edson-dantass",

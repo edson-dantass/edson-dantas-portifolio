@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   contatoCabecalho,
   certificados,
@@ -14,6 +13,7 @@ import {
   type Habilidade,
 } from "@/data";
 import { Container } from "@/components/Container";
+import { Cracha } from "@/components/Cracha";
 import { CanaisContato, ContatoEtapas } from "@/components/ContatoEtapas";
 import { ProjetosFiltrados } from "@/components/ProjetosFiltrados";
 import { Revelar } from "@/components/Revelar";
@@ -102,76 +102,6 @@ function BotoesSociais() {
   );
 }
 
-function Cracha() {
-  return (
-    <aside
-      aria-label="Cartão de apresentação"
-      className="relative w-[310px] shrink-0 pt-[130px] sm:w-[380px] sm:pt-[150px]"
-    >
-      {/* Cordão: duas fitas que se cruzam no prendedor */}
-      <svg
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        aria-hidden
-        className="absolute top-0 left-0 h-[134px] w-full sm:h-[154px]"
-      >
-        <polygon points="35,0 45,1 51,100 42,100" className="fill-[#4b8fdc]" />
-        <polygon points="54,1 64,0 57,100 48,100" className="fill-[#2c5ea8]" />
-      </svg>
-      <span
-        aria-hidden
-        className="absolute top-[118px] left-1/2 z-10 h-4 w-11 -translate-x-1/2 rounded-full bg-neutral-200 shadow ring-2 ring-neutral-500 sm:top-[138px]"
-      />
-
-      <div className="relative -rotate-1 overflow-hidden rounded-[22px] bg-[#f1f3f8] text-center shadow-[0_40px_70px_-30px_rgba(31,76,155,0.45)] ring-1 ring-white dark:bg-[#131b2c] dark:ring-white/10">
-        <div className="cracha-topo h-[96px] bg-linear-to-r from-azul-300 to-azul-500 pt-4 sm:h-[110px]">
-          <span
-            aria-hidden
-            className="mx-auto block h-2.5 w-16 rounded-full bg-[#1d2230]/70"
-          />
-          <p className="mt-2.5 font-label text-sm tracking-[0.2em] text-[#1d2230]/80">
-            {perfil.cracha.rotulo}
-          </p>
-        </div>
-
-        <div className="hexagon relative z-10 mx-auto -mt-[44px] h-[134px] w-[120px] bg-white p-[5px] sm:-mt-[50px] sm:h-[160px] sm:w-[142px] dark:bg-[#1f2a40]">
-          <div className="hexagon flex h-full w-full items-center justify-center bg-neutral-300 text-3xl font-semibold text-neutral-600 dark:bg-neutral-700 dark:text-neutral-300">
-            {perfil.foto ? (
-              <Image
-                src={perfil.foto}
-                alt={perfil.nome}
-                width={142}
-                height={160}
-                priority
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              "ED"
-            )}
-          </div>
-        </div>
-
-        <p className="mt-6 text-2xl font-semibold tracking-tight sm:text-[26px]">
-          {perfil.nome}
-        </p>
-        <p className="mt-2 flex items-center justify-center gap-1.5 text-base text-neutral-600 sm:text-lg dark:text-neutral-400">
-          <GithubIcon className="h-4 w-4" /> {perfil.github}
-        </p>
-        <p className="mx-auto mt-5 max-w-[300px] px-6 text-[15px] leading-relaxed text-neutral-600 sm:text-base dark:text-neutral-400">
-          {perfil.frase}
-        </p>
-        <div className="mx-7 mt-6 flex items-center justify-between border-t border-neutral-300/70 pt-4 pb-6 font-label text-sm dark:border-white/10">
-          <span className="text-neutral-600 dark:text-neutral-400">
-            {perfil.cracha.id}
-          </span>
-          <span className="font-medium text-azul-700 dark:text-azul-300">
-            {perfil.cracha.area}
-          </span>
-        </div>
-      </div>
-    </aside>
-  );
-}
 
 const iconesHabilidade = {
   bolt: BoltIcon,
@@ -289,9 +219,9 @@ export default function Home() {
           aria-labelledby="titulo-principal"
           className="-mt-[68px] pb-12"
         >
-          <Container className="grid justify-items-center gap-14 lg:grid-cols-[auto_minmax(0,1fr)] lg:justify-items-start lg:gap-24 xl:gap-36">
+          <Container className="grid justify-items-center gap-14 lg:grid-cols-[auto_auto] lg:justify-center lg:justify-items-start lg:gap-12 xl:gap-16">
             <Cracha />
-            <div className="flex flex-col justify-center text-center lg:pt-[150px] lg:text-left">
+            <div className="flex flex-col justify-center text-center lg:pt-[170px] lg:text-left">
               <h1
                 id="titulo-principal"
                 className="text-[36px] leading-[1.06] font-semibold tracking-[-0.03em] sm:text-[44px] lg:text-[52px] xl:text-[58px]"
