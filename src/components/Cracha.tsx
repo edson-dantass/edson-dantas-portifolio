@@ -45,7 +45,7 @@ export function Cracha() {
   return (
     <aside
       aria-label="Cartão de apresentação"
-      className="relative w-[270px] shrink-0 sm:w-[300px]"
+      className="cracha-entrada relative w-[270px] shrink-0 sm:w-[300px]"
     >
       {/* Cordão: fita clara atrás do cartão e fita escura na frente, presa no rasgo */}
       <svg

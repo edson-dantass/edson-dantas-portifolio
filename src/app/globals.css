@@ -158,3 +158,32 @@ button:not(:disabled),
 @media (prefers-reduced-motion: reduce) {
   .afundar { transform: none !important; }
 }
+
+/* Entrada do crachá: chega pela esquerda, menor e inclinado, e balança até assentar,
+   preso pelo topo do cordão, como no efeito de passar o mouse. */
+@keyframes cracha-entrar {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translate(-70px, -40px) rotateZ(9deg) rotateY(28deg) rotateX(10deg) scale(0.82);
+  }
+  20% {
+    opacity: 1;
+  }
+  48% {
+    transform: perspective(900px) translate(0, 0) rotateZ(-3deg) rotateY(-10deg) rotateX(-5deg) scale(1.01);
+  }
+  70% {
+    transform: perspective(900px) rotateZ(1.4deg) rotateY(5deg) rotateX(2.5deg) scale(0.997);
+  }
+  86% {
+    transform: perspective(900px) rotateZ(-0.5deg) rotateY(-2deg) rotateX(-1deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.cracha-entrada {
+  transform-origin: 50% 0;
+  animation: cracha-entrar 1.35s cubic-bezier(0.3, 0.7, 0.4, 1) 0.15s both;
+}
