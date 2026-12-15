@@ -148,7 +148,7 @@ export const experiencias: Experiencia[] = [
     cargo: "Desenvolvedor Full Stack",
     local: "Fortaleza CE",
     periodo: "Jul 2019 — Jan 2021",
-    transicao: "// novos desafios",
+    transicao: "", // última linha (até o botão) fica sem anotação
     descricao:
       "ERP interno e e-commerce com personalização de produtos em 3D. Levei o Figma para a empresa e acabei com o retrabalho de telas reprovadas.",
     tags: ["React", "Node", "PHP", "Three.js", "Figma"],

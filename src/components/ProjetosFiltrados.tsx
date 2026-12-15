@@ -42,10 +42,10 @@ export function ProjetosFiltrados({ projetos }: { projetos: Projeto[] }) {
         })}
       </div>
 
-      <ul className="mt-10 grid gap-7 md:grid-cols-2">
+      <ul className="mt-8 grid gap-6 md:grid-cols-2">
         {visiveis.map((p) => (
           <li key={p.nome} className="animate-[aparecer_0.4s_ease-out_both]">
-            <article className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-[#eceef4] dark:bg-white/[0.05]">
+            <article className="group flex h-full flex-col overflow-hidden rounded-[18px] bg-[#eceef4] dark:bg-white/[0.05]">
               <figure className="relative aspect-[9/4] overflow-hidden bg-neutral-200 dark:bg-neutral-800">
                 <Image
                   src={p.imagem}
@@ -55,13 +55,13 @@ export function ProjetosFiltrados({ projetos }: { projetos: Projeto[] }) {
                   className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                 />
               </figure>
-              <div className="flex flex-1 flex-col p-7">
-                <p className="font-label text-[15px] font-medium text-azul-900 dark:text-azul-300">{p.rotulo}</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight">{p.nome}</h3>
-                <p className="mt-4 flex-1 text-base leading-relaxed text-neutral-600 dark:text-neutral-400">{p.descricao}</p>
-                <ul aria-label="Tecnologias" className="mt-6 flex flex-wrap gap-2">
+              <div className="flex flex-1 flex-col p-6">
+                <p className="font-label text-sm font-medium text-azul-900 dark:text-azul-300">{p.rotulo}</p>
+                <h3 className="mt-1.5 text-xl font-semibold tracking-tight">{p.nome}</h3>
+                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-400">{p.descricao}</p>
+                <ul aria-label="Tecnologias" className="mt-5 flex flex-wrap gap-1.5">
                   {p.tags.map((t) => (
-                    <li key={t} className="rounded-md bg-white px-3 py-1.5 font-label text-[15px] font-medium text-[#1d2230] dark:bg-white/10 dark:text-neutral-200">
+                    <li key={t} className="rounded-md bg-white px-2.5 py-1 font-label text-[13px] font-medium text-[#1d2230] dark:bg-white/10 dark:text-neutral-200">
                       {t}
                     </li>
                   ))}
@@ -71,7 +71,7 @@ export function ProjetosFiltrados({ projetos }: { projetos: Projeto[] }) {
                     href={p.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-8 inline-flex w-max items-center gap-2 text-lg font-medium text-azul-900 dark:text-azul-300"
+                    className="mt-6 inline-flex w-max items-center gap-2 text-base font-medium text-azul-900 dark:text-azul-300"
                   >
                     Ver projeto <SetaDireita className="h-4 w-4 transition group-hover:translate-x-1" />
                   </a>

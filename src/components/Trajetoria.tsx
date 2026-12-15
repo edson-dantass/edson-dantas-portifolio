@@ -20,15 +20,26 @@ function bezier(p0: Ponto, p1: Ponto, p2: Ponto, p3: Ponto, t: number) {
 }
 
 // Posição da anotação: um pouco acima da linha, girada na direção dela e sempre legível.
-function rotuloNaCurva(p: [Ponto, Ponto, Ponto, Ponto], t: number, texto: string) {
+function rotuloNaCurva(p: [Ponto, Ponto, Ponto, Ponto], t: number, texto: string, maxAngulo = 90) {
   const { ponto, dx, dy } = bezier(...p, t);
   let angulo = (Math.atan2(dy, dx) * 180) / Math.PI;
   if (angulo > 90) angulo -= 180;
   if (angulo < -90) angulo += 180;
+  angulo = Math.max(-maxAngulo, Math.min(maxAngulo, angulo));
   const rad = (angulo * Math.PI) / 180;
-  const afastamento = 16;
+  const afastamento = maxAngulo < 90 ? 22 : 16;
   return { x: ponto.x + Math.sin(rad) * afastamento, y: ponto.y - Math.cos(rad) * afastamento, angulo, texto };
 }
+
+// Movimento de "vagar" de cada card: amplitude (px), giro (graus), duração e defasagem
+// diferentes para nenhum andar igual ao outro. Valores fixos para não mudar entre servidor e navegador.
+const vagar = [
+  { x: 5, y: 9, r: 0.5, dur: 7.4, atraso: -1.2 },
+  { x: -6, y: 7, r: -0.6, dur: 9.1, atraso: -4.8 },
+  { x: 4, y: 11, r: 0.4, dur: 8.2, atraso: -2.9 },
+  { x: -5, y: 8, r: -0.5, dur: 10.3, atraso: -6.1 },
+  { x: 6, y: 10, r: 0.6, dur: 7.9, atraso: -3.5 },
+];
 
 const c = (p: Ponto) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
 
@@ -102,7 +113,7 @@ export function Trajetoria({ experiencias, chamada }: { experiencias: Experienci
           e,
         ];
         d += ` C ${c(p[1])}, ${c(p[2])}, ${c(e)} L ${c(b.saida)}`;
-        rotulos.push(rotuloNaCurva(p, 0.3, experiencias[i].transicao));
+        rotulos.push(rotuloNaCurva(p, i % 2 === 0 ? 0.3 : 0.42, experiencias[i].transicao));
       }
 
       // Final: do último card até o botão, com um laço no meio e uma seta.
@@ -117,15 +128,18 @@ export function Trajetoria({ experiencias, chamada }: { experiencias: Experienci
         const p1: [Ponto, Ponto, Ponto, Ponto] = [
           s,
           { x: s.x + ultimo.dir.x * 90, y: s.y + ultimo.dir.y * 90 },
-          { x: laco.x - 70, y: laco.y + 4 },
+          { x: laco.x - 69, y: laco.y + 14 }, // chega na mesma direção em que o laço começa
           laco,
         ];
         d +=
           ` C ${c(p1[1])}, ${c(p1[2])}, ${c(laco)}` +
           ` c 30 -6, 42 -38, 12 -42 c -32 -4, -40 32, -6 44` +
-          ` C ${c({ x: laco.x + 40, y: e.y + 4 })}, ${c({ x: e.x - 40, y: e.y })}, ${c(e)}`;
+          // Sai do laço na mesma direção em que ele termina (34, 12), sem "quebrar" a curva.
+          ` C ${c({ x: laco.x + 6 + 51, y: laco.y + 2 + 18 })}, ${c({ x: e.x - 50, y: e.y })}, ${c(e)}`;
         seta = `M ${c({ x: e.x - 14, y: e.y - 10 })} L ${c(e)} L ${c({ x: e.x - 14, y: e.y + 10 })}`;
-        rotulos.push(rotuloNaCurva(p1, 0.3, experiencias[pontos.length - 1].transicao));
+        // Na última linha a anotação fica reta, logo acima do laço, para ser lida com facilidade.
+        const textoFinal = experiencias[pontos.length - 1].transicao;
+        if (textoFinal) rotulos.push({ x: laco.x - 75, y: laco.y - 58, angulo: -4, texto: textoFinal });
       }
 
       setLinha({ d, seta, rotulos });
@@ -154,7 +168,7 @@ export function Trajetoria({ experiencias, chamada }: { experiencias: Experienci
   }, [experiencias]);
 
   return (
-    <div ref={containerRef} className="relative mt-16">
+    <div ref={containerRef} className="relative mt-12">
       {/* Linha desenhada à mão (só no desktop), por trás dos cards */}
       {linha && (
         <svg aria-hidden className="pointer-events-none absolute inset-0 overflow-visible text-[#6b6f7b] dark:text-neutral-500" width={tamanho.w} height={tamanho.h}>
@@ -172,7 +186,7 @@ export function Trajetoria({ experiencias, chamada }: { experiencias: Experienci
               transform={`rotate(${r.angulo.toFixed(1)} ${r.x.toFixed(1)} ${r.y.toFixed(1)})`}
               textAnchor="middle"
               fill="currentColor"
-              className="anotacao font-mao text-[22px]"
+              className="anotacao font-mao text-[21px]"
               style={{ transitionDelay: `${0.8 + i * 0.7}s` }}
             >
               {r.texto}
@@ -185,36 +199,47 @@ export function Trajetoria({ experiencias, chamada }: { experiencias: Experienci
         {experiencias.map((exp, i) => {
           const direita = i % 2 === 1;
           return (
-            <li key={exp.empresa} className={`relative lg:w-[47%] ${direita ? "lg:ml-auto lg:rotate-[0.6deg]" : "lg:-rotate-[0.5deg]"} ${i > 0 ? "lg:mt-16" : ""}`}>
+            <li
+              key={exp.empresa}
+              style={
+                {
+                  "--vx": `${vagar[i % vagar.length].x}px`,
+                  "--vy": `${vagar[i % vagar.length].y}px`,
+                  "--vr": `${vagar[i % vagar.length].r}deg`,
+                  animationDuration: `${vagar[i % vagar.length].dur}s`,
+                  animationDelay: `${vagar[i % vagar.length].atraso}s`,
+                } as React.CSSProperties
+              }
+              className={`vagar relative lg:w-[47%] ${direita ? "lg:ml-auto lg:rotate-[0.6deg]" : "lg:-rotate-[0.5deg]"} ${i > 0 ? "lg:mt-16" : ""}`}>
               <Brilho className={direita ? "-top-7 -right-7" : "-top-7 -left-7"} espelhar={direita} />
               <article
                 ref={(el) => {
                   cardsRef.current[i] = el;
                 }}
-                className="flex flex-col gap-4 rounded-[22px] bg-white p-6 sm:flex-row sm:gap-5 shadow-[0_24px_50px_-28px_rgba(31,76,155,0.35)] ring-1 ring-black/[0.04] sm:p-8 dark:bg-[#131b2c] dark:ring-white/10"
+                className="flex flex-col gap-3 rounded-[18px] bg-white p-5 sm:flex-row sm:gap-4 shadow-[0_24px_50px_-28px_rgba(31,76,155,0.35)] ring-1 ring-black/[0.04] sm:p-6 dark:bg-[#131b2c] dark:ring-white/10"
               >
-                <span aria-hidden className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-xl font-bold text-white sm:h-14 sm:w-14 sm:text-2xl ${exp.corLogo}`}>
+                <span aria-hidden className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white sm:h-11 sm:w-11 sm:text-xl ${exp.corLogo}`}>
                   {exp.sigla}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-xl leading-snug font-semibold tracking-tight sm:text-[22px]">{exp.cargo}</h3>
+                    <h3 className="text-[17px] leading-snug font-semibold tracking-tight sm:text-lg">{exp.cargo}</h3>
                     {exp.atual && (
-                      <span className="shrink-0 rounded-full bg-azul-500/15 px-2.5 py-0.5 font-label text-sm font-medium text-azul-700 dark:text-azul-300">Atual</span>
+                      <span className="shrink-0 rounded-full bg-azul-500/15 px-2 py-0.5 font-label text-xs font-medium text-azul-700 dark:text-azul-300">Atual</span>
                     )}
                   </div>
-                  <p className="mt-1 text-[17px] font-medium text-azul-700 dark:text-azul-300">
+                  <p className="mt-0.5 text-[15px] font-medium text-azul-700 dark:text-azul-300">
                     {exp.empresa} · {exp.local}
                   </p>
-                  <p className="mt-3 text-[15px] leading-relaxed text-neutral-600 sm:text-base dark:text-neutral-400">{exp.descricao}</p>
-                  <ul aria-label="Tecnologias" className="mt-4 flex flex-wrap gap-2">
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{exp.descricao}</p>
+                  <ul aria-label="Tecnologias" className="mt-3 flex flex-wrap gap-1.5">
                     {exp.tags.map((t) => (
-                      <li key={t} className="rounded-full bg-[#f1f3f8] px-3 py-1 font-label text-sm font-medium text-[#1d2230] dark:bg-white/10 dark:text-neutral-200">
+                      <li key={t} className="rounded-full bg-[#f1f3f8] px-2.5 py-0.5 font-label text-[13px] font-medium text-[#1d2230] dark:bg-white/10 dark:text-neutral-200">
                         {t}
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-4 flex items-center gap-2 font-label text-sm text-neutral-500 dark:text-neutral-400">
+                  <p className="mt-3 flex items-center gap-2 font-label text-[13px] text-neutral-500 dark:text-neutral-400">
                     <Calendario /> <time>{exp.periodo}</time>
                   </p>
                 </div>
@@ -230,7 +255,7 @@ export function Trajetoria({ experiencias, chamada }: { experiencias: Experienci
           <a
             ref={botaoRef}
             href="#contato"
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-azul-900 px-7 font-label text-base font-semibold text-white shadow-[0_14px_30px_-14px_rgba(31,76,155,0.9)] transition hover:-translate-y-0.5 hover:brightness-110"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-azul-900 px-6 font-label text-[15px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(31,76,155,0.9)] transition hover:-translate-y-0.5 hover:brightness-110"
           >
             {chamada} <span aria-hidden>→</span>
           </a>

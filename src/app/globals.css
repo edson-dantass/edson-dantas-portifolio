@@ -36,7 +36,10 @@ body {
 /* A Instrument Serif só tem peso 400: o negrito é sintetizado e reforçado com um contorno fino. */
 .destaque-serif {
   font-synthesis: weight;
-  -webkit-text-stroke: 0.025em currentColor;
+  -webkit-text-stroke: 0.015em currentColor;
+  /* O negrito sintetizado engrossa as letras; um respiro entre elas evita que encostem. */
+  letter-spacing: 0.025em;
+  word-spacing: 0.06em;
 }
 
 /* Flutuação lenta das pílulas da seção Olá */
@@ -121,4 +124,21 @@ body {
 button:not(:disabled),
 [role="button"]:not(:disabled) {
   cursor: pointer;
+}
+
+/* Cards da trajetória "vagando": um pulinho suave com deriva para os lados e um leve giro.
+   Cada card recebe amplitude, duração e defasagem próprias (Trajetoria.tsx). */
+@keyframes vagar {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  22% { transform: translate(calc(var(--vx) * 0.6), calc(var(--vy) * -1)) rotate(var(--vr)); }
+  48% { transform: translate(calc(var(--vx) * -0.4), calc(var(--vy) * -0.3)) rotate(calc(var(--vr) * -0.5)); }
+  71% { transform: translate(calc(var(--vx) * -1), calc(var(--vy) * -0.8)) rotate(calc(var(--vr) * 0.3)); }
+}
+.vagar {
+  animation-name: vagar;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vagar { animation: none; }
 }

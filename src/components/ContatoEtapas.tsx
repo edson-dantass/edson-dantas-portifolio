@@ -46,7 +46,7 @@ function mascaraTelefone(valor: string) {
 
 function Opcoes({ opcoes, escolhida, aoEscolher, nome }: { opcoes: OpcaoContato[]; escolhida: string; aoEscolher: (id: string) => void; nome: string }) {
   return (
-    <div role="radiogroup" aria-label={nome} className="mt-6 grid gap-3 sm:grid-cols-2">
+    <div role="radiogroup" aria-label={nome} className="mt-5 grid gap-2.5 sm:grid-cols-2">
       {opcoes.map((o) => {
         const Icone = icones[o.icone];
         const ativa = o.id === escolhida;
@@ -57,7 +57,7 @@ function Opcoes({ opcoes, escolhida, aoEscolher, nome }: { opcoes: OpcaoContato[
             role="radio"
             aria-checked={ativa}
             onClick={() => aoEscolher(o.id)}
-            className={`flex items-start gap-3 rounded-2xl p-5 text-left transition ${
+            className={`flex items-start gap-3 rounded-xl p-4 text-left transition ${
               ativa
                 ? "bg-azul-500/10 ring-2 ring-azul-700 dark:bg-azul-500/20 dark:ring-azul-300"
                 : "bg-[#eef0f5] ring-1 ring-transparent hover:ring-azul-500/40 dark:bg-white/[0.06]"
@@ -65,8 +65,8 @@ function Opcoes({ opcoes, escolhida, aoEscolher, nome }: { opcoes: OpcaoContato[
           >
             <Icone className="mt-0.5 h-5 w-5 shrink-0 text-azul-700 dark:text-azul-300" />
             <span>
-              <span className="block text-lg leading-tight font-semibold tracking-tight">{o.titulo}</span>
-              <span className="mt-1 block text-[15px] text-neutral-600 dark:text-neutral-400">{o.descricao}</span>
+              <span className="block text-base leading-tight font-semibold tracking-tight">{o.titulo}</span>
+              <span className="mt-1 block text-sm text-neutral-600 dark:text-neutral-400">{o.descricao}</span>
             </span>
           </button>
         );
@@ -76,7 +76,7 @@ function Opcoes({ opcoes, escolhida, aoEscolher, nome }: { opcoes: OpcaoContato[
 }
 
 const campo =
-  "mt-1.5 h-12 w-full rounded-xl bg-[#eef0f5] px-4 text-base text-[#16181d] ring-1 ring-transparent outline-none placeholder:text-neutral-400 focus:bg-white focus:ring-2 focus:ring-azul-700 dark:bg-white/[0.06] dark:text-white dark:focus:bg-white/10 dark:focus:ring-azul-300";
+  "mt-1.5 h-11 w-full rounded-xl bg-[#eef0f5] px-4 text-base text-[#16181d] ring-1 ring-transparent outline-none placeholder:text-neutral-400 focus:bg-white focus:ring-2 focus:ring-azul-700 dark:bg-white/[0.06] dark:text-white dark:focus:bg-white/10 dark:focus:ring-azul-300";
 
 export function ContatoEtapas() {
   const [etapa, setEtapa] = useState(0);
@@ -122,7 +122,7 @@ export function ContatoEtapas() {
 
   if (enviado) {
     return (
-      <div className="flex min-h-[420px] flex-col items-center justify-center rounded-[28px] bg-white p-8 text-center shadow-[0_30px_60px_-34px_rgba(31,76,155,0.35)] ring-1 ring-black/[0.04] sm:p-12 dark:bg-[#131b2c] dark:ring-white/10">
+      <div className="flex min-h-[420px] flex-col items-center justify-center rounded-[28px] bg-white p-8 text-center sm:p-12 ring-1 ring-black/[0.06] dark:bg-[#131b2c] dark:ring-white/10">
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-azul-500/15 text-azul-700 dark:text-azul-300">
           <CheckIcon className="h-7 w-7" />
         </span>
@@ -140,7 +140,7 @@ export function ContatoEtapas() {
   const atual = etapas[etapa];
 
   return (
-    <form onSubmit={avancar} noValidate className="rounded-[28px] bg-white p-6 shadow-[0_30px_60px_-34px_rgba(31,76,155,0.35)] ring-1 ring-black/[0.04] sm:p-10 dark:bg-[#131b2c] dark:ring-white/10">
+    <form onSubmit={avancar} noValidate className="rounded-[24px] bg-white p-6 sm:p-8 ring-1 ring-black/[0.06] dark:bg-[#131b2c] dark:ring-white/10">
       <div className="flex items-center justify-between font-label text-[15px] font-semibold">
         <span className="text-azul-700 dark:text-azul-300">
           Etapa {etapa + 1} de {etapas.length}
@@ -156,8 +156,8 @@ export function ContatoEtapas() {
       </div>
 
       <div key={etapa} className="animate-[aparecer_0.35s_ease-out_both]">
-        <h3 className="mt-8 text-2xl font-semibold tracking-tight">{atual.pergunta}</h3>
-        <p className="mt-1 text-[17px] text-neutral-600 dark:text-neutral-400">{atual.ajuda}</p>
+        <h3 className="mt-6 text-xl font-semibold tracking-tight">{atual.pergunta}</h3>
+        <p className="mt-1 text-[15px] text-neutral-600 dark:text-neutral-400">{atual.ajuda}</p>
 
         {etapa === 0 && <Opcoes nome={atual.pergunta} opcoes={necessidades} escolhida={necessidade} aoEscolher={setNecessidade} />}
 
@@ -203,7 +203,7 @@ export function ContatoEtapas() {
         )}
       </div>
 
-      <div className="mt-8 flex items-center justify-between gap-4">
+      <div className="mt-6 flex items-center justify-between gap-4">
         {etapa > 0 ? (
           <button type="button" onClick={() => setEtapa(etapa - 1)} className="inline-flex items-center gap-2 font-label text-[15px] font-semibold text-neutral-600 hover:text-[#16181d] dark:text-neutral-400 dark:hover:text-white">
             <ArrowLeftIcon /> Voltar
@@ -214,7 +214,7 @@ export function ContatoEtapas() {
         <button
           type="submit"
           disabled={!podeAvancar}
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-azul-900 px-7 font-label text-base font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-azul-700"
+          className="inline-flex h-11 items-center gap-2 rounded-full bg-azul-900 px-6 font-label text-[15px] font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-azul-700"
         >
           {etapa < 2 ? "Continuar" : "Enviar mensagem"} <ArrowRightIcon />
         </button>
@@ -238,21 +238,21 @@ export function CanaisContato({ linkedinTexto }: { linkedinTexto: string }) {
   }
 
   const linha =
-    "flex items-center gap-3 rounded-2xl bg-[#eceef4] px-5 py-4 ring-1 ring-black/[0.03] dark:bg-white/[0.05] dark:ring-white/10";
+    "flex items-center gap-3 rounded-xl bg-[#eceef4] px-4 py-3 ring-1 ring-black/[0.03] dark:bg-white/[0.05] dark:ring-white/10";
   const acao = "ml-auto shrink-0 font-label text-[15px] font-semibold text-azul-700 hover:underline dark:text-azul-300";
 
   return (
     <ul className="mt-8 space-y-3">
       <li className={linha}>
         <MailIcon className="h-5 w-5 shrink-0 text-azul-700 dark:text-azul-300" />
-        <span className="min-w-0 truncate text-[17px] font-medium">{perfil.email}</span>
+        <span className="min-w-0 truncate text-[15px] font-medium">{perfil.email}</span>
         <button type="button" onClick={copiar} className={acao} aria-live="polite">
           {copiado ? "Copiado!" : "Copiar"}
         </button>
       </li>
       <li className={linha}>
         <LinkedinIcon className="h-5 w-5 shrink-0 text-azul-700 dark:text-azul-300" />
-        <span className="min-w-0 truncate text-[17px] font-medium">{linkedinTexto}</span>
+        <span className="min-w-0 truncate text-[15px] font-medium">{linkedinTexto}</span>
         <a href={perfil.links.linkedin} target="_blank" rel="noopener noreferrer" className={acao}>
           Abrir
         </a>

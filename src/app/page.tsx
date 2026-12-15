@@ -294,7 +294,7 @@ export default function Home() {
             <div className="flex flex-col justify-center text-center lg:pt-[150px] lg:text-left">
               <h1
                 id="titulo-principal"
-                className="text-[38px] leading-[1.06] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[58px] xl:text-[66px]"
+                className="text-[36px] leading-[1.06] font-semibold tracking-[-0.03em] sm:text-[44px] lg:text-[52px] xl:text-[58px]"
               >
                 {perfil.titulo.linhas.map((linha) => (
                   <span key={linha} className="block">
@@ -345,7 +345,7 @@ export default function Home() {
         <section
           id="ola"
           aria-labelledby="titulo-ola"
-          className="bg-[#f2f4f9] py-24 md:py-36 dark:bg-white/[0.03]"
+          className="bg-[#f2f4f9] py-20 md:py-28 dark:bg-white/[0.03]"
         >
           <Container>
             <p
@@ -354,8 +354,8 @@ export default function Home() {
             >
               {ola.rotulo}
             </p>
-            <Revelar className="mt-12 grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,680px)_1fr] lg:gap-16 xl:gap-28">
-              <h2 className="text-center text-[30px] leading-[1.2] font-bold tracking-[-0.03em] text-[#16181d] sm:text-[40px] lg:order-2 xl:text-[48px] dark:text-white">
+            <Revelar className="mt-10 grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,600px)_1fr] lg:gap-10 xl:gap-16">
+              <h2 className="text-center text-[28px] leading-[1.2] font-bold tracking-[-0.03em] text-[#16181d] sm:text-[36px] lg:order-2 xl:text-[42px] dark:text-white">
                 {ola.forte}{" "}
                 <span className="text-[#4a4f5c] dark:text-[#9aa3b5]">
                   {ola.suave}
@@ -382,18 +382,18 @@ export default function Home() {
         </section>
 
         {/* Projetos */}
-        <section id="projetos" aria-labelledby="titulo-projetos" className="py-24 md:py-32">
+        <section id="projetos" aria-labelledby="titulo-projetos" className="py-16 md:py-24">
           <Container>
-            <p className="text-center font-label text-lg font-semibold text-azul-900 italic dark:text-azul-300">
+            <p className="text-center font-label text-base font-semibold text-azul-900 italic dark:text-azul-300">
               {projetosCabecalho.rotulo}
             </p>
-            <h2 id="titulo-projetos" className="mt-3 text-center text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+            <h2 id="titulo-projetos" className="mt-3 text-center text-[34px] font-semibold tracking-[-0.03em] sm:text-[42px]">
               {projetosCabecalho.titulo}{" "}
               <span className="destaque-serif font-serif text-[1.08em] font-bold tracking-normal text-azul-900 dark:text-azul-300">
                 {projetosCabecalho.destaque}
               </span>
             </h2>
-            <p className="mx-auto mt-5 max-w-[640px] text-center text-lg text-neutral-600 dark:text-neutral-400">
+            <p className="mx-auto mt-5 max-w-[640px] text-center text-base text-neutral-600 dark:text-neutral-400">
               <TextoComDestaque texto={projetosCabecalho.subtitulo} forte="font-semibold text-[#16181d] dark:text-white" />
             </p>
             <ProjetosFiltrados projetos={projetos} />
@@ -401,18 +401,18 @@ export default function Home() {
         </section>
 
         {/* Experiência: trajetória em zigue-zague ligada por linhas desenhadas */}
-        <section id="experiencia" aria-labelledby="titulo-experiencia" className="py-24 md:py-32">
+        <section id="experiencia" aria-labelledby="titulo-experiencia" className="py-16 md:py-24">
           <Container>
-            <p className="text-center font-label text-lg font-semibold text-azul-900 italic dark:text-azul-300">
+            <p className="text-center font-label text-base font-semibold text-azul-900 italic dark:text-azul-300">
               {trajetoriaCabecalho.rotulo}
             </p>
-            <h2 id="titulo-experiencia" className="mt-3 text-center text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+            <h2 id="titulo-experiencia" className="mt-3 text-center text-[34px] font-semibold tracking-[-0.03em] sm:text-[42px]">
               {trajetoriaCabecalho.titulo}{" "}
               <span className="destaque-serif font-serif text-[1.08em] font-bold tracking-normal text-azul-900 dark:text-azul-300">
                 {trajetoriaCabecalho.destaque}
               </span>
             </h2>
-            <p className="mx-auto mt-5 max-w-[720px] text-center text-lg text-neutral-600 dark:text-neutral-400">
+            <p className="mx-auto mt-5 max-w-[720px] text-center text-base text-neutral-600 dark:text-neutral-400">
               <TextoComDestaque texto={trajetoriaCabecalho.subtitulo} forte="font-semibold text-[#16181d] dark:text-white" />
             </p>
             <Trajetoria experiencias={experiencias} chamada={trajetoriaCabecalho.chamada} />
@@ -420,47 +420,47 @@ export default function Home() {
         </section>
 
         {/* Formação */}
-        <section id="formacao" aria-labelledby="titulo-formacao" className="py-24 md:py-32">
+        <section id="formacao" aria-labelledby="titulo-formacao" className="py-16 md:py-24">
           <Container>
-            <p className="text-center font-label text-lg font-semibold text-azul-900 italic dark:text-azul-300">
+            <p className="text-center font-label text-base font-semibold text-azul-900 italic dark:text-azul-300">
               {formacaoCabecalho.rotulo}
             </p>
-            <h2 id="titulo-formacao" className="mt-3 text-center text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+            <h2 id="titulo-formacao" className="mt-3 text-center text-[34px] font-semibold tracking-[-0.03em] sm:text-[42px]">
               {formacaoCabecalho.titulo}{" "}
               <span className="destaque-serif font-serif text-[1.08em] font-bold tracking-normal text-azul-900 dark:text-azul-300">
                 {formacaoCabecalho.destaque}
               </span>
             </h2>
-            <p className="mx-auto mt-5 max-w-[760px] text-center text-lg text-neutral-600 dark:text-neutral-400">
+            <p className="mx-auto mt-5 max-w-[760px] text-center text-base text-neutral-600 dark:text-neutral-400">
               <TextoComDestaque texto={formacaoCabecalho.subtitulo} forte="font-semibold text-[#16181d] dark:text-white" />
             </p>
 
-            <h3 className="mt-16 flex items-center gap-3 font-label text-[15px] font-semibold tracking-[0.06em] text-neutral-700 uppercase dark:border-white/10 dark:text-neutral-300">
+            <h3 className="mt-12 flex items-center gap-3 font-label text-[15px] font-semibold tracking-[0.06em] text-neutral-700 uppercase dark:border-white/10 dark:text-neutral-300">
               <GraduationCapIcon className="h-5 w-5 text-azul-900 dark:text-azul-300" /> Formação acadêmica
             </h3>
             <ul className="mt-6">
               {formacao.map((f) => (
-                <li key={f.instituicao} className="flex gap-5 border-b border-neutral-200 py-8 first:pt-0 sm:gap-7 dark:border-white/10">
+                <li key={f.instituicao} className="flex gap-4 border-b border-neutral-200 py-6 first:pt-0 sm:gap-5 dark:border-white/10">
                   <span
                     aria-hidden
-                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl sm:h-16 sm:w-16 ${
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${
                       f.icone === "capelo" ? "bg-azul-500/10 text-azul-900 dark:text-azul-300" : "bg-neutral-200/60 text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
                     }`}
                   >
-                    {f.icone === "capelo" ? <GraduationCapIcon className="h-7 w-7" /> : <LandmarkIcon className="h-7 w-7" />}
+                    {f.icone === "capelo" ? <GraduationCapIcon className="h-6 w-6" /> : <LandmarkIcon className="h-6 w-6" />}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xl font-semibold tracking-tight">{f.instituicao}</p>
-                    <p className="mt-1 text-[17px] text-neutral-800 dark:text-neutral-200">{f.curso}</p>
-                    <p className="mt-1 font-label text-[15px] font-semibold text-neutral-600 dark:text-neutral-400">{f.periodo}</p>
-                    {f.nota && <p className="mt-4 text-[17px] text-neutral-800 dark:text-neutral-200">{f.nota}</p>}
-                    {f.descricao && <p className="mt-2 text-[17px] leading-relaxed text-neutral-600 dark:text-neutral-400">{f.descricao}</p>}
+                    <p className="text-lg font-semibold tracking-tight">{f.instituicao}</p>
+                    <p className="mt-0.5 text-[15px] text-neutral-800 dark:text-neutral-200">{f.curso}</p>
+                    <p className="mt-0.5 font-label text-sm font-semibold text-neutral-600 dark:text-neutral-400">{f.periodo}</p>
+                    {f.nota && <p className="mt-3 text-[15px] text-neutral-800 dark:text-neutral-200">{f.nota}</p>}
+                    {f.descricao && <p className="mt-1 text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-400">{f.descricao}</p>}
                   </div>
                 </li>
               ))}
             </ul>
 
-            <h3 className="mt-14 flex items-center gap-3 font-label text-[15px] font-semibold tracking-[0.06em] text-neutral-700 uppercase dark:text-neutral-300">
+            <h3 className="mt-10 flex items-center gap-3 font-label text-[15px] font-semibold tracking-[0.06em] text-neutral-700 uppercase dark:text-neutral-300">
               <AwardIcon className="h-5 w-5 text-azul-900 dark:text-azul-300" /> Licenças e certificados
             </h3>
             <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:max-w-[900px]">
@@ -486,20 +486,20 @@ export default function Home() {
         </section>
 
         {/* Contato: texto e canais à esquerda, formulário em etapas à direita */}
-        <section id="contato" aria-labelledby="titulo-contato" className="border-t border-neutral-200/70 bg-[#f2f4f9] py-24 md:py-32 dark:border-white/5 dark:bg-white/[0.02]">
+        <section id="contato" aria-labelledby="titulo-contato" className="border-t border-neutral-200/70 bg-[#f2f4f9] py-16 md:py-24 dark:border-white/5 dark:bg-white/[0.02]">
           <Container>
-            <p className="text-center font-label text-lg font-semibold text-azul-900 italic dark:text-azul-300">
+            <p className="text-center font-label text-base font-semibold text-azul-900 italic dark:text-azul-300">
               {contatoCabecalho.rotulo}
             </p>
-            <h2 id="titulo-contato" className="mt-3 text-center text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+            <h2 id="titulo-contato" className="mt-3 text-center text-[34px] font-semibold tracking-[-0.03em] sm:text-[42px]">
               {contatoCabecalho.titulo}{" "}
               <span className="destaque-serif font-serif text-[1.08em] font-bold tracking-normal text-azul-900 dark:text-azul-300">
                 {contatoCabecalho.destaque}
               </span>
             </h2>
-            <div className="mt-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+            <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
               <div>
-                <p className="text-xl leading-relaxed text-neutral-600 dark:text-neutral-400">{contatoCabecalho.texto}</p>
+                <p className="text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">{contatoCabecalho.texto}</p>
                 <CanaisContato linkedinTexto={perfil.links.linkedin.replace("https://www.", "")} />
               </div>
               <ContatoEtapas />
@@ -508,10 +508,63 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="relative z-10 bg-black text-neutral-500">
-        <Container className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-8 text-sm sm:flex-row">
-          <p>© {perfil.nome}</p>
-          <p>Feito com Next.js e Tailwind, do Figma ao deploy.</p>
+      <footer className="relative z-10 border-t border-neutral-200/80 bg-white dark:border-white/10 dark:bg-[#0b1220]">
+        <Container className="grid gap-10 py-14 md:grid-cols-[minmax(0,1.3fr)_auto_auto] md:items-start md:gap-16">
+          <div>
+            <a href="#inicio" className="text-2xl font-semibold tracking-tight">
+              {perfil.nome}
+            </a>
+            <p className="mt-3 max-w-[340px] text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+              Desenvolvedor Front-End & Full Stack. Interfaces{" "}
+              <span className="destaque-serif font-serif text-[1.1em] text-azul-900 dark:text-azul-300">do Figma à Produção</span>.
+            </p>
+          </div>
+
+          <nav aria-label="Rodapé">
+            <p className="font-label text-sm font-semibold tracking-[0.06em] text-neutral-500 uppercase dark:text-neutral-400">Navegação</p>
+            <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 text-[15px] font-medium md:grid-cols-1">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="text-neutral-800 transition hover:text-azul-700 dark:text-neutral-200 dark:hover:text-azul-300">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <p className="font-label text-sm font-semibold tracking-[0.06em] text-neutral-500 uppercase dark:text-neutral-400">Redes</p>
+            <ul className="mt-4 flex gap-2.5">
+              {[
+                { rotulo: "GitHub", href: perfil.links.github, icone: <GithubIcon className="h-[18px] w-[18px]" /> },
+                { rotulo: "LinkedIn", href: perfil.links.linkedin, icone: <LinkedinIcon className="h-[18px] w-[18px]" /> },
+                { rotulo: "99Freelas", href: perfil.links.freelas, icone: <BoltIcon className="h-[18px] w-[18px]" /> },
+              ].map((r) => (
+                <li key={r.rotulo}>
+                  <a
+                    href={r.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={r.rotulo}
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f1f3f8] text-[#1d2230] transition hover:-translate-y-0.5 hover:bg-azul-900 hover:text-white dark:bg-white/10 dark:text-neutral-200 dark:hover:bg-azul-700"
+                  >
+                    {r.icone}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href={`mailto:${perfil.email}`} className="mt-4 block text-[15px] font-medium text-azul-700 hover:underline dark:text-azul-300">
+              {perfil.email}
+            </a>
+          </div>
+        </Container>
+
+        <Container className="flex flex-col items-center justify-between gap-3 border-t border-neutral-200/80 py-6 font-label text-sm text-neutral-500 sm:flex-row dark:border-white/10 dark:text-neutral-400">
+          <p>© {perfil.nome}. Feito com Next.js e Tailwind.</p>
+          <a href="#inicio" className="inline-flex items-center gap-1.5 font-semibold text-neutral-700 transition hover:text-azul-700 dark:text-neutral-300 dark:hover:text-azul-300">
+            Voltar ao topo <span aria-hidden>↑</span>
+          </a>
         </Container>
       </footer>
     </div>
