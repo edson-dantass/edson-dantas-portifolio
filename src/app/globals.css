@@ -6,6 +6,7 @@
   --font-sans: var(--font-outfit);
   --font-serif: var(--font-instrument-serif);
   --font-label: var(--font-instrument-sans);
+  --font-mao: var(--font-caveat);
   --color-brand: #0a7fd1;
   --color-brand-dark: #0567ad;
   --color-brand-light: #12aef5;
@@ -83,4 +84,41 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .flutuar { animation: none; }
   [data-revelar] .pilula-cair { opacity: 1; animation: none; }
+}
+
+/* Cards de projeto ao trocar o filtro */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Linhas da trajetória: desenham-se quando a seção aparece */
+.traco {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.anotacao {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.traco-longo {
+  transition-duration: 3.6s;
+  transition-delay: 0.2s;
+}
+[data-desenhar="sim"] .traco {
+  stroke-dashoffset: 0;
+}
+[data-desenhar="sim"] .anotacao {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .traco { stroke-dashoffset: 0; transition: none; }
+  .anotacao { opacity: 1; transition: none; }
+}
+
+/* Tailwind v4 deixa os botões com cursor padrão; aqui todo botão clicável vira "mãozinha". */
+button:not(:disabled),
+[role="button"]:not(:disabled) {
+  cursor: pointer;
 }

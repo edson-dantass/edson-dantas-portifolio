@@ -1,32 +1,37 @@
 import Image from "next/image";
 import {
-  contato,
-  cursos,
+  contatoCabecalho,
+  certificados,
   experiencias,
   formacao,
+  formacaoCabecalho,
   habilidades,
-  idiomas,
-  introducoes,
   ola,
   perfil,
   projetos,
-  secoes,
+  projetosCabecalho,
+  trajetoriaCabecalho,
   type Habilidade,
 } from "@/data";
 import { Container } from "@/components/Container";
+import { CanaisContato, ContatoEtapas } from "@/components/ContatoEtapas";
+import { ProjetosFiltrados } from "@/components/ProjetosFiltrados";
 import { Revelar } from "@/components/Revelar";
+import { Trajetoria } from "@/components/Trajetoria";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   AccessibilityIcon,
-  ArrowUpRight,
+  AwardIcon,
+  CertificateIcon,
+  ExternalLinkIcon,
+  GraduationCapIcon,
+  LandmarkIcon,
   BadgeCheckIcon,
   BoltIcon,
-  BookIcon,
   ChevronsDown,
   CodeIcon,
   LayersIcon,
   GithubIcon,
-  LanguageIcon,
   LinkedinIcon,
   MapPinIcon,
   PenToolIcon,
@@ -57,162 +62,6 @@ function TextoComDestaque({ texto, forte }: { texto: string; forte: string }) {
         ),
       )}
     </>
-  );
-}
-
-// Hexágono pequeno, o mesmo formato da foto do crachá, usado como marcador.
-function HexMarcador({ className = "" }: { className?: string }) {
-  return (
-    <span
-      aria-hidden
-      className={`hexagon inline-block h-3.5 w-3 shrink-0 bg-brand ${className}`}
-    />
-  );
-}
-
-type Tom = "claro" | "cinza" | "escuro" | "preto";
-
-const estilosTom: Record<
-  Tom,
-  {
-    fundo: string;
-    legenda: string;
-    intro: string;
-    forte: string;
-    hexFundo: string;
-    hexNumero: string;
-  }
-> = {
-  claro: {
-    fundo: "",
-    legenda: "text-neutral-500 dark:text-neutral-400",
-    intro: "text-neutral-600 dark:text-neutral-300",
-    forte: "text-neutral-950 dark:text-white",
-    hexFundo: "fill-brand/10 dark:fill-brand/20",
-    hexNumero: "text-brand dark:text-brand-light",
-  },
-  cinza: {
-    fundo: "bg-neutral-100 dark:bg-white/[0.03]",
-    legenda: "text-neutral-500 dark:text-neutral-400",
-    intro: "text-neutral-600 dark:text-neutral-300",
-    forte: "text-neutral-950 dark:text-white",
-    hexFundo: "fill-brand/10 dark:fill-brand/20",
-    hexNumero: "text-brand dark:text-brand-light",
-  },
-  escuro: {
-    fundo: "bg-neutral-900 text-white dark:bg-black/40",
-    legenda: "text-neutral-400",
-    intro: "text-neutral-400",
-    forte: "text-white",
-    hexFundo: "fill-brand/25",
-    hexNumero: "text-brand-light",
-  },
-  preto: {
-    fundo: "bg-black text-white",
-    legenda: "text-neutral-400",
-    intro: "text-neutral-400",
-    forte: "text-white",
-    hexFundo: "fill-brand/25",
-    hexNumero: "text-brand-light",
-  },
-};
-
-// Cabeçalho lateral: número dentro de um hexágono duplo (eco da foto do crachá),
-// título e o traço azul do layout original.
-function CabecalhoLateral({
-  id,
-  tom,
-  numero,
-  titulo,
-  legenda,
-}: {
-  id: string;
-  tom: Tom;
-  numero: string;
-  titulo: string;
-  legenda: string;
-}) {
-  const estilo = estilosTom[tom];
-  return (
-    <header className="flex items-center gap-6 lg:sticky lg:top-24 lg:block lg:self-start">
-      <div
-        aria-hidden
-        className="relative h-[92px] w-[80px] shrink-0 lg:h-[184px] lg:w-[160px]"
-      >
-        <svg
-          viewBox="0 0 100 115"
-          className="absolute inset-0 h-full w-full translate-x-[8%] translate-y-[6%]"
-        >
-          <polygon
-            points="50,2 98,29.5 98,85.5 50,113 2,85.5 2,29.5"
-            className={estilo.hexFundo}
-          />
-        </svg>
-        <svg viewBox="0 0 100 115" className="absolute inset-0 h-full w-full">
-          <polygon
-            points="50,2 98,29.5 98,85.5 50,113 2,85.5 2,29.5"
-            fill="none"
-            strokeWidth="1.5"
-            vectorEffect="non-scaling-stroke"
-            className="stroke-brand"
-          />
-        </svg>
-        <span
-          className={`absolute inset-0 flex items-center justify-center text-3xl font-semibold tracking-tight lg:text-6xl ${estilo.hexNumero}`}
-        >
-          {numero}
-        </span>
-      </div>
-      <div>
-        <h2
-          id={`titulo-${id}`}
-          className="text-4xl font-semibold tracking-tight lg:mt-10 lg:text-5xl xl:text-6xl"
-        >
-          {titulo}
-        </h2>
-        <span
-          aria-hidden
-          className="mt-4 block h-1 w-10 rounded-full bg-brand"
-        />
-        <p className={`mt-4 text-base ${estilo.legenda}`}>{legenda}</p>
-      </div>
-    </header>
-  );
-}
-
-// Layout comum das seções: cabeçalho lateral à esquerda, introdução e conteúdo à direita.
-function Secao({
-  id,
-  intro,
-  tom = "claro",
-  children,
-}: {
-  id: keyof typeof secoes;
-  intro?: string;
-  tom?: Tom;
-  children: React.ReactNode;
-}) {
-  const estilo = estilosTom[tom];
-  return (
-    <section
-      id={id}
-      aria-labelledby={`titulo-${id}`}
-      className={`py-24 md:py-32 ${estilo.fundo}`}
-    >
-      <Container className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] lg:gap-16">
-        <CabecalhoLateral id={id} tom={tom} {...secoes[id]} />
-        <div>
-          {intro && (
-            <p
-              className={`mb-14 max-w-[680px] text-xl leading-snug md:mb-16 md:text-[26px] md:leading-[1.45] ${estilo.intro}`}
-            >
-              <TextoComDestaque texto={intro} forte={estilo.forte} />
-            </p>
-          )}
-          {children}
-        </div>
-      </Container>
-    </section>
   );
 }
 
@@ -532,225 +381,131 @@ export default function Home() {
           </Container>
         </section>
 
-        {/* Experiência */}
-        <Secao id="experiencia" intro={introducoes.experiencia}>
-          <ol className="relative space-y-6 sm:ml-[112px]">
-            <span
-              aria-hidden
-              className="absolute top-2 bottom-2 left-0 hidden w-[3px] -translate-x-1/2 rounded bg-neutral-200 sm:block dark:bg-neutral-700"
-            />
-            {experiencias.map((exp) => (
-              <li key={exp.empresa} className="relative sm:pl-8">
-                <p className="mb-2 font-label text-sm whitespace-nowrap sm:absolute sm:top-8 sm:left-[-112px] sm:mb-0 sm:w-[88px] sm:text-right">
-                  <span
-                    className={
-                      exp.atual
-                        ? "font-semibold text-brand"
-                        : "text-neutral-500 dark:text-neutral-400"
-                    }
-                  >
-                    {exp.periodo}
-                  </span>
-                </p>
-                <span
-                  aria-hidden
-                  className={`absolute top-[34px] left-0 hidden h-3.5 w-3.5 -translate-x-1/2 rounded-full ring-4 ring-[#f8f9fb] sm:block dark:ring-[#0b1220] ${
-                    exp.atual
-                      ? "bg-brand"
-                      : "bg-neutral-300 dark:bg-neutral-600"
-                  }`}
-                />
-                <article className="grid gap-6 rounded-xl bg-neutral-100 p-7 md:grid-cols-2 md:gap-8 dark:bg-white/5">
-                  <div>
-                    <h3 className="text-xl font-semibold">{exp.empresa}</h3>
-                    <p className="mt-1 text-sm font-medium text-neutral-600 dark:text-neutral-300">
-                      {exp.cargo}
-                    </p>
-                    <p className="mt-4 text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
-                      {exp.descricao}
-                    </p>
-                  </div>
-                  <ul
-                    aria-label="Tecnologias"
-                    className="flex flex-wrap content-start gap-2 md:justify-end"
-                  >
-                    {exp.tags.map((t) => (
-                      <li
-                        key={t}
-                        className="rounded-md bg-white px-3 py-1.5 font-label text-sm text-neutral-700 shadow-sm dark:bg-white/10 dark:text-neutral-200"
-                      >
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </li>
-            ))}
-          </ol>
-        </Secao>
-
         {/* Projetos */}
-        <Secao id="projetos" intro={introducoes.projetos} tom="cinza">
-          <ul className="grid gap-6 md:grid-cols-2">
-            {projetos.map((p) => (
-              <li key={p.nome}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-sm dark:bg-white/5">
-                  <figure className="relative aspect-[16/10] overflow-hidden bg-neutral-200 dark:bg-neutral-800">
-                    <Image
-                      src={p.imagem}
-                      alt={`Tela do projeto ${p.nome}`}
-                      fill
-                      sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
-                      className="object-cover object-top transition duration-500 group-hover:scale-105"
-                    />
-                  </figure>
-                  <div className="flex flex-1 flex-col p-7">
-                    <h3 className="text-xl font-semibold">{p.nome}</h3>
-                    <p className="mt-3 flex-1 text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
-                      {p.descricao}
-                    </p>
-                    <ul
-                      aria-label="Tecnologias"
-                      className="mt-5 flex flex-wrap gap-2"
-                    >
-                      {p.tags.map((t) => (
-                        <li
-                          key={t}
-                          className="rounded-md bg-neutral-100 px-3 py-1.5 font-label text-sm text-neutral-700 dark:bg-white/10 dark:text-neutral-200"
-                        >
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                    {p.link && (
-                      <a
-                        href={p.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-6 inline-flex items-center gap-1 font-label text-sm font-semibold text-brand hover:underline"
-                      >
-                        Ver site <ArrowUpRight className="h-3.5 w-3.5" />
+        <section id="projetos" aria-labelledby="titulo-projetos" className="py-24 md:py-32">
+          <Container>
+            <p className="text-center font-label text-lg font-semibold text-azul-900 italic dark:text-azul-300">
+              {projetosCabecalho.rotulo}
+            </p>
+            <h2 id="titulo-projetos" className="mt-3 text-center text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+              {projetosCabecalho.titulo}{" "}
+              <span className="destaque-serif font-serif text-[1.08em] font-bold tracking-normal text-azul-900 dark:text-azul-300">
+                {projetosCabecalho.destaque}
+              </span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-[640px] text-center text-lg text-neutral-600 dark:text-neutral-400">
+              <TextoComDestaque texto={projetosCabecalho.subtitulo} forte="font-semibold text-[#16181d] dark:text-white" />
+            </p>
+            <ProjetosFiltrados projetos={projetos} />
+          </Container>
+        </section>
+
+        {/* Experiência: trajetória em zigue-zague ligada por linhas desenhadas */}
+        <section id="experiencia" aria-labelledby="titulo-experiencia" className="py-24 md:py-32">
+          <Container>
+            <p className="text-center font-label text-lg font-semibold text-azul-900 italic dark:text-azul-300">
+              {trajetoriaCabecalho.rotulo}
+            </p>
+            <h2 id="titulo-experiencia" className="mt-3 text-center text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+              {trajetoriaCabecalho.titulo}{" "}
+              <span className="destaque-serif font-serif text-[1.08em] font-bold tracking-normal text-azul-900 dark:text-azul-300">
+                {trajetoriaCabecalho.destaque}
+              </span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-[720px] text-center text-lg text-neutral-600 dark:text-neutral-400">
+              <TextoComDestaque texto={trajetoriaCabecalho.subtitulo} forte="font-semibold text-[#16181d] dark:text-white" />
+            </p>
+            <Trajetoria experiencias={experiencias} chamada={trajetoriaCabecalho.chamada} />
+          </Container>
+        </section>
+
+        {/* Formação */}
+        <section id="formacao" aria-labelledby="titulo-formacao" className="py-24 md:py-32">
+          <Container>
+            <p className="text-center font-label text-lg font-semibold text-azul-900 italic dark:text-azul-300">
+              {formacaoCabecalho.rotulo}
+            </p>
+            <h2 id="titulo-formacao" className="mt-3 text-center text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+              {formacaoCabecalho.titulo}{" "}
+              <span className="destaque-serif font-serif text-[1.08em] font-bold tracking-normal text-azul-900 dark:text-azul-300">
+                {formacaoCabecalho.destaque}
+              </span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-[760px] text-center text-lg text-neutral-600 dark:text-neutral-400">
+              <TextoComDestaque texto={formacaoCabecalho.subtitulo} forte="font-semibold text-[#16181d] dark:text-white" />
+            </p>
+
+            <h3 className="mt-16 flex items-center gap-3 font-label text-[15px] font-semibold tracking-[0.06em] text-neutral-700 uppercase dark:border-white/10 dark:text-neutral-300">
+              <GraduationCapIcon className="h-5 w-5 text-azul-900 dark:text-azul-300" /> Formação acadêmica
+            </h3>
+            <ul className="mt-6">
+              {formacao.map((f) => (
+                <li key={f.instituicao} className="flex gap-5 border-b border-neutral-200 py-8 first:pt-0 sm:gap-7 dark:border-white/10">
+                  <span
+                    aria-hidden
+                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl sm:h-16 sm:w-16 ${
+                      f.icone === "capelo" ? "bg-azul-500/10 text-azul-900 dark:text-azul-300" : "bg-neutral-200/60 text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                    }`}
+                  >
+                    {f.icone === "capelo" ? <GraduationCapIcon className="h-7 w-7" /> : <LandmarkIcon className="h-7 w-7" />}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xl font-semibold tracking-tight">{f.instituicao}</p>
+                    <p className="mt-1 text-[17px] text-neutral-800 dark:text-neutral-200">{f.curso}</p>
+                    <p className="mt-1 font-label text-[15px] font-semibold text-neutral-600 dark:text-neutral-400">{f.periodo}</p>
+                    {f.nota && <p className="mt-4 text-[17px] text-neutral-800 dark:text-neutral-200">{f.nota}</p>}
+                    {f.descricao && <p className="mt-2 text-[17px] leading-relaxed text-neutral-600 dark:text-neutral-400">{f.descricao}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-14 flex items-center gap-3 font-label text-[15px] font-semibold tracking-[0.06em] text-neutral-700 uppercase dark:text-neutral-300">
+              <AwardIcon className="h-5 w-5 text-azul-900 dark:text-azul-300" /> Licenças e certificados
+            </h3>
+            <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:max-w-[900px]">
+              {certificados.map((c) => (
+                <li key={c.titulo} className="flex gap-3.5 rounded-2xl bg-[#eceef4] p-5 ring-1 ring-black/[0.05] sm:gap-4 sm:px-6 sm:py-5 dark:bg-white/[0.05] dark:ring-white/10">
+                  <CertificateIcon className="mt-0.5 h-6 w-6 shrink-0 text-azul-700 dark:text-azul-300" />
+                  <div className="min-w-0">
+                    <p className="text-lg font-semibold tracking-tight">{c.titulo}</p>
+                    <p className="text-[15px] text-neutral-800 dark:text-neutral-200">{c.emissor}</p>
+                    <p className="mt-1.5 font-label text-sm text-neutral-600 dark:text-neutral-400">{c.cursos}</p>
+                    {c.emitida && <p className="mt-1 font-label text-sm font-semibold text-neutral-600 dark:text-neutral-400">Emitida em {c.emitida}</p>}
+                    {c.codigo && <p className="mt-1 font-label text-[13px] text-neutral-400 dark:text-neutral-500">Código da credencial {c.codigo}</p>}
+                    {c.link && (
+                      <a href={c.link} {...(c.link.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-medium text-azul-900 hover:underline dark:text-azul-300">
+                        Exibir credencial <ExternalLinkIcon />
                       </a>
                     )}
                   </div>
-                </article>
-              </li>
-            ))}
-          </ul>
-        </Secao>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
 
-        {/* Formação */}
-        <Secao id="formacao" intro={introducoes.formacao} tom="escuro">
-          <ul className="grid gap-6 sm:grid-cols-2">
-            {formacao.map((f) => (
-              <li key={f.titulo}>
-                <article className="flex h-full min-h-[200px] flex-col rounded-xl bg-white/[0.04] p-7 ring-1 ring-white/10">
-                  <p className="flex items-center gap-2 font-label text-sm tracking-wide text-brand-light uppercase">
-                    <HexMarcador className="bg-brand-light" /> {f.nivel}
-                  </p>
-                  <h3 className="mt-4 text-xl leading-snug font-semibold">
-                    {f.titulo}
-                  </h3>
-                  <p className="mt-auto pt-8 text-base text-neutral-300">
-                    {f.instituicao}
-                  </p>
-                  <p className="mt-1 text-sm text-neutral-500">{f.periodo}</p>
-                </article>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <div className="rounded-xl bg-white/[0.04] p-7 ring-1 ring-white/10">
-              <h3 className="flex items-center gap-3 text-sm font-semibold tracking-wide text-neutral-300 uppercase">
-                <BookIcon className="h-5 w-5 text-brand-light" /> Cursos
-              </h3>
-              <ul className="mt-6 space-y-5">
-                {cursos.map((c) => (
-                  <li key={c.nome}>
-                    <p className="text-base">{c.nome}</p>
-                    <p className="mt-1 text-sm text-neutral-500">
-                      {c.escola} · {c.detalhe}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+        {/* Contato: texto e canais à esquerda, formulário em etapas à direita */}
+        <section id="contato" aria-labelledby="titulo-contato" className="border-t border-neutral-200/70 bg-[#f2f4f9] py-24 md:py-32 dark:border-white/5 dark:bg-white/[0.02]">
+          <Container>
+            <p className="text-center font-label text-lg font-semibold text-azul-900 italic dark:text-azul-300">
+              {contatoCabecalho.rotulo}
+            </p>
+            <h2 id="titulo-contato" className="mt-3 text-center text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+              {contatoCabecalho.titulo}{" "}
+              <span className="destaque-serif font-serif text-[1.08em] font-bold tracking-normal text-azul-900 dark:text-azul-300">
+                {contatoCabecalho.destaque}
+              </span>
+            </h2>
+            <div className="mt-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+              <div>
+                <p className="text-xl leading-relaxed text-neutral-600 dark:text-neutral-400">{contatoCabecalho.texto}</p>
+                <CanaisContato linkedinTexto={perfil.links.linkedin.replace("https://www.", "")} />
+              </div>
+              <ContatoEtapas />
             </div>
-            <div className="rounded-xl bg-white/[0.04] p-7 ring-1 ring-white/10">
-              <h3 className="flex items-center gap-3 text-sm font-semibold tracking-wide text-neutral-300 uppercase">
-                <LanguageIcon className="h-5 w-5 text-brand-light" /> Idiomas
-              </h3>
-              <ul className="mt-6 space-y-5">
-                {idiomas.map((i) => (
-                  <li key={i.idioma}>
-                    <p className="text-base">{i.idioma}</p>
-                    <p className="mt-1 text-sm text-neutral-500">{i.nivel}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Secao>
-
-        {/* Contato */}
-        <Secao id="contato" tom="preto">
-          <p className="mb-10 max-w-[620px] text-xl leading-snug text-neutral-300 md:text-[26px] md:leading-[1.45]">
-            {contato.texto}
-          </p>
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {[
-              {
-                rotulo: "E-mail",
-                valor: perfil.email,
-                href: `mailto:${perfil.email}`,
-                icone: null,
-              },
-              {
-                rotulo: "LinkedIn",
-                valor: "/in/edson-dantas-dev",
-                href: perfil.links.linkedin,
-                icone: <LinkedinIcon className="h-5 w-5" />,
-              },
-              {
-                rotulo: "GitHub",
-                valor: perfil.github,
-                href: perfil.links.github,
-                icone: <GithubIcon className="h-5 w-5" />,
-              },
-              {
-                rotulo: "99Freelas",
-                valor: "Meu perfil e avaliações",
-                href: perfil.links.freelas,
-                icone: <span className="text-sm font-bold">99</span>,
-              },
-            ].map((c) => (
-              <li key={c.rotulo}>
-                <a
-                  href={c.href}
-                  {...(c.href.startsWith("http")
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="group flex items-center gap-4 rounded-xl bg-white/[0.04] p-5 ring-1 ring-white/10 transition hover:bg-brand hover:ring-brand"
-                >
-                  <span className="hexagon flex h-12 w-11 shrink-0 items-center justify-center bg-brand/25 text-brand-light transition group-hover:bg-white group-hover:text-brand">
-                    {c.icone ?? (
-                      <span className="text-lg font-semibold">@</span>
-                    )}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-label text-sm text-neutral-400 group-hover:text-white/80">
-                      {c.rotulo}
-                    </span>
-                    <span className="block truncate text-base font-medium">
-                      {c.valor}
-                    </span>
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-neutral-500 transition group-hover:text-white" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Secao>
+          </Container>
+        </section>
       </main>
 
       <footer className="relative z-10 bg-black text-neutral-500">
