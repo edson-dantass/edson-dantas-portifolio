@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-outfit);
+  --font-serif: var(--font-instrument-serif);
+  --font-label: var(--font-instrument-sans);
+  --color-brand: #0a7fd1;
+  --color-brand-dark: #0567ad;
+  --color-brand-light: #12aef5;
+  /* Azuis do novo layout (crachá, destaques e botões) */
+  --color-azul-900: #1f4c9b;
+  --color-azul-700: #2d60b4;
+  --color-azul-500: #3a85cc;
+  --color-azul-300: #7fb3e8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+.hexagon {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.cracha-topo {
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+}
+
+/* A Instrument Serif só tem peso 400: o negrito é sintetizado e reforçado com um contorno fino. */
+.destaque-serif {
+  font-synthesis: weight;
+  -webkit-text-stroke: 0.025em currentColor;
+}
+
+/* Flutuação lenta das pílulas da seção Olá */
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.flutuar {
+  animation: flutuar 6s ease-in-out infinite;
+}
+/* Entrada das pílulas: começam grandes, desfocadas e perto da borda (como se estivessem
+   perto de quem olha) e "caem" até o lugar, com um pequeno quique no fim. */
+@keyframes cair {
+  0% {
+    opacity: 0;
+    transform: translate(var(--de-x), var(--de-y)) scale(2.6);
+    filter: blur(10px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  80% {
+    transform: translate(0, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+/* Perspectiva fixa: a pílula fica girada no eixo vertical, como se estivesse caindo na tela. */
+.pilula-3d {
+  transform: perspective(500px) rotateY(var(--giro, 0deg)) rotateX(var(--tomba, 0deg)) rotateZ(var(--inclina, 0deg));
+  transform-style: preserve-3d;
+}
+
+[data-revelar="pendente"] .pilula-cair {
+  opacity: 0;
+}
+[data-revelar="visivel"] .pilula-cair {
+  animation: cair 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flutuar { animation: none; }
+  [data-revelar] .pilula-cair { opacity: 1; animation: none; }
 }
