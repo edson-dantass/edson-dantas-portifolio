@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Experiencia } from "@/data";
+import { LigacaoMobile } from "./LigacaoMobile";
 
 type Ponto = { x: number; y: number };
 type Rotulo = { x: number; y: number; angulo: number; texto: string };
@@ -75,14 +76,25 @@ export function Trajetoria({ experiencias, chamada }: { experiencias: Experienci
     function medir() {
       if (!container) return;
       const base = container.getBoundingClientRect();
-      // No celular os cards ficam empilhados e a linha some.
-      if (base.width < 900) {
+      // Abaixo do layout em zigue-zague (lg) os cards ficam empilhados e quem desenha é a LigacaoMobile.
+      if (!window.matchMedia("(min-width: 1024px)").matches) {
         setLinha(null);
         return;
       }
+      // Posição de repouso de cada card (sem o "vagar" nem a inclinação), somando os offsets até o
+      // container. Assim a linha fica parada e os cards flutuam por cima dela.
       const caixas = cardsRef.current.map((el) => {
-        const r = el!.getBoundingClientRect();
-        return { l: r.left - base.left, r: r.right - base.left, t: r.top - base.top, w: r.width, h: r.height };
+        let x = 0;
+        let y = 0;
+        let atual: HTMLElement | null = el;
+        while (atual && atual !== container) {
+          x += atual.offsetLeft;
+          y += atual.offsetTop;
+          atual = atual.offsetParent as HTMLElement | null;
+        }
+        const w = el!.offsetWidth;
+        const h = el!.offsetHeight;
+        return { l: x, r: x + w, t: y, w, h };
       });
 
       // É uma linha só que passa por trás dos cards: entra pelo topo e sai pela lateral
@@ -123,6 +135,7 @@ export function Trajetoria({ experiencias, chamada }: { experiencias: Experienci
       if (botao) {
         const r = botao.getBoundingClientRect();
         const e = { x: r.left - base.left - 14, y: r.top - base.top + r.height / 2 };
+        // (o botão não flutua, então aqui a posição na tela já é a de repouso)
         const s = ultimo.saida;
         const laco = { x: s.x + (e.x - s.x) * 0.55, y: s.y + (e.y - s.y) * 0.55 + 10 };
         const p1: [Ponto, Ponto, Ponto, Ponto] = [
@@ -195,22 +208,28 @@ export function Trajetoria({ experiencias, chamada }: { experiencias: Experienci
         </svg>
       )}
 
-      <ol className="relative space-y-6 lg:space-y-0">
+      <ol className="relative">
         {experiencias.map((exp, i) => {
           const direita = i % 2 === 1;
           return (
             <li
               key={exp.empresa}
-              style={
-                {
-                  "--vx": `${vagar[i % vagar.length].x}px`,
-                  "--vy": `${vagar[i % vagar.length].y}px`,
-                  "--vr": `${vagar[i % vagar.length].r}deg`,
-                  animationDuration: `${vagar[i % vagar.length].dur}s`,
-                  animationDelay: `${vagar[i % vagar.length].atraso}s`,
-                } as React.CSSProperties
-              }
-              className={`vagar relative lg:w-[47%] ${direita ? "lg:ml-auto lg:rotate-[0.6deg]" : "lg:-rotate-[0.5deg]"} ${i > 0 ? "lg:mt-16" : ""}`}>
+              className={`relative isolate pb-[110px] lg:w-[47%] lg:pb-0 ${direita ? "lg:ml-auto" : ""} ${i > 0 ? "lg:mt-16" : ""}`}
+            >
+              {/* A linha do celular fica no item, fora do card: não acompanha o "vagar". */}
+              <LigacaoMobile indice={i} texto={exp.transicao} final={i === experiencias.length - 1} />
+              <div
+                style={
+                  {
+                    "--vx": `${vagar[i % vagar.length].x}px`,
+                    "--vy": `${vagar[i % vagar.length].y}px`,
+                    "--vr": `${vagar[i % vagar.length].r}deg`,
+                    animationDuration: `${vagar[i % vagar.length].dur}s`,
+                    animationDelay: `${vagar[i % vagar.length].atraso}s`,
+                  } as React.CSSProperties
+                }
+                className={`vagar relative ${direita ? "lg:rotate-[0.6deg]" : "lg:-rotate-[0.5deg]"}`}
+              >
               <Brilho className={direita ? "-top-7 -right-7" : "-top-7 -left-7"} espelhar={direita} />
               <article
                 ref={(el) => {
@@ -244,12 +263,13 @@ export function Trajetoria({ experiencias, chamada }: { experiencias: Experienci
                   </p>
                 </div>
               </article>
+              </div>
             </li>
           );
         })}
       </ol>
 
-      <div className="relative mt-10 flex justify-center lg:-mt-16 lg:justify-end lg:pr-[6%]">
+      <div className="relative mt-5 flex justify-center lg:-mt-16 lg:justify-end lg:pr-[6%]">
         <span className="relative">
           <Brilho className="-top-6 -right-7" espelhar />
           <a

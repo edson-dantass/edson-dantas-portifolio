@@ -212,10 +212,11 @@ export default function Home() {
             aria-hidden
             className="hidden h-7 w-px bg-neutral-300 md:block dark:bg-neutral-600"
           />
-          <div className="flex items-center gap-2">
+          {/* No celular o tema fica dentro da barra lateral do menu */}
+          <div className="hidden md:block">
             <ThemeToggle />
-            <MenuMobile itens={nav} />
           </div>
+          <MenuMobile itens={nav} />
         </Container>
       </header>
 
@@ -501,7 +502,7 @@ export default function Home() {
         </Container>
 
         <Container className="flex flex-col items-center justify-between gap-3 border-t border-neutral-200/80 py-6 font-label text-sm text-neutral-500 sm:flex-row dark:border-white/10 dark:text-neutral-400">
-          <p>© {perfil.nome}. Feito com Next.js e Tailwind.</p>
+          <p>© {perfil.nome}</p>
           <a href="#inicio" className="inline-flex items-center gap-1.5 font-semibold text-neutral-700 transition hover:text-azul-700 dark:text-neutral-300 dark:hover:text-azul-300">
             Voltar ao topo <span aria-hidden>↑</span>
           </a>
