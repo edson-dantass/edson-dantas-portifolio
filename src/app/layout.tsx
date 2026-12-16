@@ -16,7 +16,7 @@ const instrumentSans = Instrument_Sans({ variable: "--font-instrument-sans", sub
 const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"] });
 
 const descricao =
-  "Sites, sistemas e apps com interfaces bonitas, rápidas e fáceis de usar, do Figma ao deploy.";
+  "Desenvolvedor Front-End e Full Stack: interfaces rápidas em React e TypeScript e APIs em Node.js e Java, do banco ao deploy.";
 
 export const metadata: Metadata = {
   title: "Edson Dantas | Desenvolvedor Front-End & Full Stack",

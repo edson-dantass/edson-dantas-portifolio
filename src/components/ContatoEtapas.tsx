@@ -11,7 +11,7 @@ import {
   CompassIcon,
   LinkedinIcon,
   MailIcon,
-  PenToolIcon,
+  TerminalIcon,
   RocketIcon,
   SparklesIcon,
   UsersIcon,
@@ -20,7 +20,7 @@ import {
 
 const icones = {
   code: CodeIcon,
-  pen: PenToolIcon,
+  terminal: TerminalIcon,
   rocket: RocketIcon,
   briefcase: BriefcaseIcon,
   sparkles: SparklesIcon,

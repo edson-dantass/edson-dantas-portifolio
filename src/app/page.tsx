@@ -14,13 +14,15 @@ import {
 } from "@/data";
 import { Container } from "@/components/Container";
 import { Cracha } from "@/components/Cracha";
+import { MenuMobile } from "@/components/MenuMobile";
 import { CanaisContato, ContatoEtapas } from "@/components/ContatoEtapas";
 import { ProjetosFiltrados } from "@/components/ProjetosFiltrados";
 import { Revelar } from "@/components/Revelar";
 import { Trajetoria } from "@/components/Trajetoria";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import {
-  AccessibilityIcon,
+  ServerIcon,
+  UsersIcon,
   AwardIcon,
   CertificateIcon,
   ExternalLinkIcon,
@@ -31,7 +33,6 @@ import {
   NoventaENoveIcon,
   ChevronsDown,
   CodeIcon,
-  LayersIcon,
   GithubIcon,
   LinkedinIcon,
   MapPinIcon,
@@ -90,6 +91,7 @@ function BotoesSociais() {
           <LinkedinIcon className="h-[18px] w-[18px]" /> Linkedin
         </a>
       </li>
+      {perfil.links.freelas && (
       <li>
         <a
           href={perfil.links.freelas}
@@ -99,6 +101,7 @@ function BotoesSociais() {
           <NoventaENoveIcon className="h-[18px] w-[18px]" /> 99freelas
         </a>
       </li>
+      )}
     </ul>
   );
 }
@@ -108,9 +111,9 @@ const iconesHabilidade = {
   bolt: BoltIcon,
   pen: PenToolIcon,
   code: CodeIcon,
-  layers: LayersIcon,
   terminal: TerminalIcon,
-  acessibilidade: AccessibilityIcon,
+  server: ServerIcon,
+  users: UsersIcon,
 };
 
 // As pílulas ficam como se estivessem na superfície de uma bola em volta do texto:
@@ -190,7 +193,7 @@ export default function Home() {
       </div>
 
       <header style={{ "--atraso": "0.2s" } as React.CSSProperties} className="aparecer-suave relative z-20">
-        <Container className="flex items-center justify-end gap-9 pt-8">
+        <Container className="flex items-center justify-end gap-4 pt-8 md:gap-9">
           <nav aria-label="Principal">
             <ul className="hidden gap-9 text-[15px] font-medium text-neutral-800 md:flex dark:text-neutral-200">
               {nav.map((item) => (
@@ -209,7 +212,10 @@ export default function Home() {
             aria-hidden
             className="hidden h-7 w-px bg-neutral-300 md:block dark:bg-neutral-600"
           />
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <MenuMobile itens={nav} />
+          </div>
         </Container>
       </header>
 
@@ -402,7 +408,7 @@ export default function Home() {
                   <div className="min-w-0">
                     <p className="text-lg font-semibold tracking-tight">{c.titulo}</p>
                     <p className="text-[15px] text-neutral-800 dark:text-neutral-200">{c.emissor}</p>
-                    <p className="mt-1.5 font-label text-sm text-neutral-600 dark:text-neutral-400">{c.cursos}</p>
+                    {c.cursos && <p className="mt-1.5 font-label text-sm text-neutral-600 dark:text-neutral-400">{c.cursos}</p>}
                     {c.emitida && <p className="mt-1 font-label text-sm font-semibold text-neutral-600 dark:text-neutral-400">Emitida em {c.emitida}</p>}
                     {c.codigo && <p className="mt-1 font-label text-[13px] text-neutral-400 dark:text-neutral-500">Código da credencial {c.codigo}</p>}
                     {c.link && (
@@ -447,8 +453,8 @@ export default function Home() {
               {perfil.nome}
             </a>
             <p className="mt-3 max-w-[340px] text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-400">
-              Desenvolvedor Front-End & Full Stack. Interfaces{" "}
-              <span className="destaque-serif font-serif text-[1.1em] text-azul-900 dark:text-azul-300">do Figma à Produção</span>.
+              Desenvolvedor Front-End & Full Stack. Produtos completos,{" "}
+              <span className="destaque-serif font-serif text-[1.1em] text-azul-900 dark:text-azul-300">do banco ao deploy</span>.
             </p>
           </div>
 
@@ -472,7 +478,9 @@ export default function Home() {
                 { rotulo: "GitHub", href: perfil.links.github, icone: <GithubIcon className="h-[18px] w-[18px]" /> },
                 { rotulo: "LinkedIn", href: perfil.links.linkedin, icone: <LinkedinIcon className="h-[18px] w-[18px]" /> },
                 { rotulo: "99Freelas", href: perfil.links.freelas, icone: <NoventaENoveIcon className="h-[18px] w-[18px]" /> },
-              ].map((r) => (
+              ]
+                .filter((r) => r.href)
+                .map((r) => (
                 <li key={r.rotulo}>
                   <a
                     href={r.href}

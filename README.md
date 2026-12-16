@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Edson Dantas · Portfólio
 
-## Getting Started
+Site pessoal de **Edson Dantas**, desenvolvedor Front-End e Full Stack: trajetória, projetos,
+formação e um contato em etapas.
 
-First, run the development server:
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router) e React
+- TypeScript
+- Tailwind CSS v4
+- Fontes via `next/font`: Outfit, Instrument Serif, Instrument Sans e Caveat
+- Deploy na [Vercel](https://vercel.com)
+
+## Destaques
+
+- **Crachá animado:** cai do canto superior esquerdo, balança até parar e afunda em 3D sob o mouse.
+- **Trajetória:** cards em zigue-zague ligados por uma linha desenhada à mão, calculada a partir
+  da posição de cada card (SVG + `ResizeObserver`).
+- **Projetos com filtro** por área (Front-End, Full Stack, UX/UI).
+- **Contato em 3 etapas**, sem formulário longo.
+- **Modo claro e escuro** sem piscar ao carregar, e animações desligadas para quem prefere
+  movimento reduzido (`prefers-reduced-motion`).
+
+## Rodando localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Outros comandos: `npm run build` (build de produção) e `npm run lint`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editando o conteúdo
 
-## Learn More
+Todos os textos, projetos, experiências e certificados ficam em [`src/data.ts`](src/data.ts).
+A foto do crachá fica em `public/foto.jpg` e as imagens dos projetos em `public/projetos/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Contato
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- LinkedIn: [linkedin.com/in/edson-dantas-dev](https://www.linkedin.com/in/edson-dantas-dev)
+- GitHub: [github.com/edson-dantass](https://github.com/edson-dantass)
