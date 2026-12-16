@@ -159,24 +159,28 @@ button:not(:disabled),
   .afundar { transform: none !important; }
 }
 
-/* Entrada do crachá: chega pela esquerda, menor e inclinado, e balança até assentar,
-   preso pelo topo do cordão, como no efeito de passar o mouse. */
+/* Entrada do crachá: desliza caindo do canto superior esquerdo, passa um pouco do
+   ponto, balança de volta e para no lugar, preso pelo cordão. */
 @keyframes cracha-entrar {
   0% {
     opacity: 0;
-    transform: perspective(900px) translate(-70px, -40px) rotateZ(9deg) rotateY(28deg) rotateX(10deg) scale(0.82);
+    transform: perspective(900px) translate(-90px, -60px) rotateX(6deg) rotateZ(6deg);
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.45, 1);
   }
-  20% {
+  14% {
     opacity: 1;
   }
-  48% {
-    transform: perspective(900px) translate(0, 0) rotateZ(-3deg) rotateY(-10deg) rotateX(-5deg) scale(1.01);
+  45% {
+    transform: perspective(900px) translate(10px, 0) rotateX(0) rotateZ(-3deg);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
-  70% {
-    transform: perspective(900px) rotateZ(1.4deg) rotateY(5deg) rotateX(2.5deg) scale(0.997);
+  66% {
+    transform: perspective(900px) translate(-3px, 0) rotateZ(1.3deg);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
-  86% {
-    transform: perspective(900px) rotateZ(-0.5deg) rotateY(-2deg) rotateX(-1deg) scale(1);
+  84% {
+    transform: perspective(900px) translate(1px, 0) rotateZ(-0.4deg);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
   100% {
     opacity: 1;
@@ -185,5 +189,33 @@ button:not(:disabled),
 }
 .cracha-entrada {
   transform-origin: 50% 0;
-  animation: cracha-entrar 1.35s cubic-bezier(0.3, 0.7, 0.4, 1) 0.15s both;
+  animation: cracha-entrar 1.5s 0.1s both;
+}
+
+/* Textos do topo surgem suavemente enquanto o crachá entra */
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.surgir {
+  animation: surgir 0.6s ease-out var(--atraso, 0s) both;
+}
+
+/* Barra superior: só opacidade, tudo junto */
+@keyframes aparecer-suave {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.aparecer-suave {
+  animation: aparecer-suave 0.6s ease-out var(--atraso, 0s) both;
 }

@@ -67,6 +67,41 @@ export function BadgeCheckIcon({ className = "h-4 w-4" }: Props) {
   );
 }
 
+// Mesmo selo do BadgeCheckIcon, preenchido, com o check vazado na cor do fundo.
+export function BadgeCheckFilledIcon({ className = "h-4 w-4" }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      <path
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+        d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+      />
+      <path d="m9 12 2 2 4-4" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="dark:stroke-[#0b1220]" />
+    </svg>
+  );
+}
+
+// Logo do 99Freelas (os dois "9" e os riscos de brilho), em uma cor só.
+export function NoventaENoveIcon({ className = "h-4 w-4" }: Props) {
+  return (
+    <svg viewBox="60 80 410 360" className={className} aria-hidden>
+      <g fill="none" stroke="currentColor" strokeWidth="40">
+        <circle cx="140" cy="262" r="55" />
+        <circle cx="280" cy="262" r="55" />
+        <path d="M188 306 128 402M328 306 268 402" strokeWidth="44" />
+      </g>
+      <g fill="currentColor">
+        <path d="M266 128 280 112 302 160Z" />
+        <path d="M330 98 370 96 330 160Z" />
+        <path d="M416 110 448 155 365 186Z" />
+        <path d="M376 211 458 207 447 249Z" />
+      </g>
+    </svg>
+  );
+}
+
 export function BoltIcon({ className = "h-4 w-4" }: Props) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>

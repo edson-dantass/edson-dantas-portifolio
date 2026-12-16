@@ -26,8 +26,9 @@ import {
   ExternalLinkIcon,
   GraduationCapIcon,
   LandmarkIcon,
-  BadgeCheckIcon,
+  BadgeCheckFilledIcon,
   BoltIcon,
+  NoventaENoveIcon,
   ChevronsDown,
   CodeIcon,
   LayersIcon,
@@ -93,9 +94,9 @@ function BotoesSociais() {
         <a
           href={perfil.links.freelas}
           {...externo}
-          className={`${base} bg-azul-500 text-[#0e1b33]`}
+          className={`${base} bg-azul-500 text-white`}
         >
-          <BoltIcon className="h-[18px] w-[18px]" /> 99freelas
+          <NoventaENoveIcon className="h-[18px] w-[18px]" /> 99freelas
         </a>
       </li>
     </ul>
@@ -188,7 +189,7 @@ export default function Home() {
         <div className="absolute top-[800px] -left-40 h-[560px] w-[560px] rounded-full bg-sky-200/30 blur-3xl dark:bg-sky-900/20" />
       </div>
 
-      <header className="relative z-20">
+      <header style={{ "--atraso": "0.2s" } as React.CSSProperties} className="aparecer-suave relative z-20">
         <Container className="flex items-center justify-end gap-9 pt-8">
           <nav aria-label="Principal">
             <ul className="hidden gap-9 text-[15px] font-medium text-neutral-800 md:flex dark:text-neutral-200">
@@ -224,7 +225,8 @@ export default function Home() {
             <div className="flex flex-col justify-center text-center lg:pt-[170px] lg:text-left">
               <h1
                 id="titulo-principal"
-                className="text-[36px] leading-[1.06] font-semibold tracking-[-0.03em] sm:text-[44px] lg:text-[52px] xl:text-[58px]"
+                style={{ "--atraso": "0.3s" } as React.CSSProperties}
+                className="surgir text-[36px] leading-[1.06] font-semibold tracking-[-0.03em] sm:text-[44px] lg:text-[52px] xl:text-[58px]"
               >
                 {perfil.titulo.linhas.map((linha) => (
                   <span key={linha} className="block">
@@ -236,7 +238,7 @@ export default function Home() {
                 </span>
               </h1>
 
-              <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-lg text-neutral-700 lg:justify-start dark:text-neutral-300">
+              <ul style={{ "--atraso": "0.45s" } as React.CSSProperties} className="surgir mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-lg text-neutral-700 lg:justify-start dark:text-neutral-300">
                 <li className="flex items-center gap-2">
                   <MapPinIcon className="h-5 w-5 text-azul-700 dark:text-azul-300" />{" "}
                   {perfil.local}
@@ -248,14 +250,14 @@ export default function Home() {
                       className="hidden h-1 w-1 rounded-full sm:block bg-neutral-300 dark:bg-neutral-600"
                     />
                     <li className="flex items-center gap-2 rounded-full bg-azul-500/10 px-4 py-1.5 font-label text-[15px] font-medium text-azul-700 dark:bg-azul-500/20 dark:text-azul-300">
-                      <BadgeCheckIcon className="h-4 w-4" /> Disponível para
+                      <BadgeCheckFilledIcon className="h-4 w-4" /> Disponível para
                       projetos
                     </li>
                   </>
                 )}
               </ul>
 
-              <div className="mt-9">
+              <div style={{ "--atraso": "0.6s" } as React.CSSProperties} className="surgir mt-9">
                 <BotoesSociais />
               </div>
             </div>
@@ -469,7 +471,7 @@ export default function Home() {
               {[
                 { rotulo: "GitHub", href: perfil.links.github, icone: <GithubIcon className="h-[18px] w-[18px]" /> },
                 { rotulo: "LinkedIn", href: perfil.links.linkedin, icone: <LinkedinIcon className="h-[18px] w-[18px]" /> },
-                { rotulo: "99Freelas", href: perfil.links.freelas, icone: <BoltIcon className="h-[18px] w-[18px]" /> },
+                { rotulo: "99Freelas", href: perfil.links.freelas, icone: <NoventaENoveIcon className="h-[18px] w-[18px]" /> },
               ].map((r) => (
                 <li key={r.rotulo}>
                   <a
