@@ -21,7 +21,7 @@ export function ProjetosFiltrados({ projetos }: { projetos: Projeto[] }) {
 
   return (
     <>
-      <div role="group" aria-label="Filtrar projetos" className="mt-8 flex justify-center gap-2">
+      <div role="group" aria-label="Filtrar projetos" className="mt-8 flex flex-wrap justify-center gap-1.5 sm:gap-2">
         {filtros.map((f) => {
           const ativo = f === filtro;
           return (
@@ -30,7 +30,7 @@ export function ProjetosFiltrados({ projetos }: { projetos: Projeto[] }) {
               type="button"
               aria-pressed={ativo}
               onClick={() => setFiltro(f)}
-              className={`h-10 rounded-full px-5 font-label text-[15px] font-semibold transition ${
+              className={`h-9 shrink-0 rounded-full px-3.5 font-label text-[13px] font-semibold whitespace-nowrap transition sm:h-10 sm:px-5 sm:text-[15px] ${
                 ativo
                   ? "bg-azul-900 text-white shadow-[0_8px_20px_-10px_rgba(31,76,155,0.8)] dark:bg-azul-700"
                   : "bg-neutral-200/70 text-[#1d2230] hover:bg-neutral-300/70 dark:bg-white/10 dark:text-neutral-200 dark:hover:bg-white/15"
